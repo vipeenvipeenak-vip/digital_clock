@@ -1,0 +1,570 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #333333;
+    --gray-light: #666666;
+    --gray-lighter: #999999;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    z-index: 1000;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.1), transparent);
+    animation: scanMove 4s linear infinite;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes scanMove {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.logo-accent {
+    color: var(--black);
+    background: var(--white);
+    padding: 0 0.2em;
+    margin-left: 0.1em;
+}
+
+.header-line {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--white), transparent);
+    width: 60%;
+    margin: 0 auto;
+}
+
+.clock-section {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.clock-frame {
+    position: relative;
+    border: 3px solid var(--white);
+    padding: 2rem;
+    background: var(--gray-dark);
+}
+
+.clock-inner {
+    text-align: center;
+}
+
+.clock-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    letter-spacing: 0.15em;
+    display: block;
+    line-height: 1;
+    animation: clockPulse 1s ease-in-out infinite;
+}
+
+@keyframes clockPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.clock-date {
+    font-size: 0.875rem;
+    letter-spacing: 0.4em;
+    color: var(--gray-lighter);
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+}
+
+.clock-corners span {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--white);
+}
+
+.clock-corners span:nth-child(1) {
+    top: -5px;
+    left: -5px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.clock-corners span:nth-child(2) {
+    top: -5px;
+    right: -5px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.clock-corners span:nth-child(3) {
+    bottom: -5px;
+    left: -5px;
+    border-right: none;
+    border-top: none;
+}
+
+.clock-corners span:nth-child(4) {
+    bottom: -5px;
+    right: -5px;
+    border-left: none;
+    border-top: none;
+}
+
+.alarm-panel {
+    border: 1px solid var(--gray-mid);
+    padding: 1.5rem;
+    background: var(--gray-dark);
+}
+
+.alarm-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+    color: var(--gray-lighter);
+}
+
+.alarm-icon {
+    animation: alarmBlink 2s ease-in-out infinite;
+}
+
+@keyframes alarmBlink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.alarm-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.alarm-input {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.75rem 1rem;
+    background: var(--black);
+    border: 2px solid var(--gray-mid);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    transition: border-color 0.2s;
+}
+
+.alarm-input:focus {
+    outline: none;
+    border-color: var(--white);
+}
+
+.alarm-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    border: 2px solid var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-large {
+    padding: 1rem 3rem;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--white);
+    color: var(--black);
+}
+
+.btn-large:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-icon {
+    font-size: 1.25rem;
+}
+
+.alarm-status {
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gray-light);
+}
+
+.alarm-status.active {
+    color: var(--white);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-mid);
+}
+
+.divider-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gray-lighter);
+}
+
+.typing-section {
+    margin-bottom: 3rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    border: 1px solid var(--gray-mid);
+    padding: 1.25rem;
+    text-align: center;
+    background: var(--gray-dark);
+    transition: border-color 0.2s;
+}
+
+.stat-card:hover {
+    border-color: var(--white);
+}
+
+.stat-card-highlight {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+}
+
+.stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    color: var(--gray-lighter);
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.stat-card-highlight .stat-label {
+    color: var(--gray-mid);
+}
+
+.text-display-container {
+    position: relative;
+    border: 2px solid var(--white);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    min-height: 140px;
+    background: var(--gray-dark);
+}
+
+.text-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    word-wrap: break-word;
+}
+
+.text-display .correct {
+    color: var(--white);
+    border-bottom: 2px solid var(--white);
+}
+
+.text-display .incorrect {
+    color: var(--black);
+    background: var(--white);
+}
+
+.text-display .current {
+    position: relative;
+    background: var(--white);
+    color: var(--black);
+    animation: currentChar 0.5s ease-in-out infinite;
+}
+
+@keyframes currentChar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.text-display .pending {
+    color: var(--gray-light);
+}
+
+.typing-input {
+    width: 100%;
+    padding: 1.25rem;
+    background: var(--black);
+    border: 2px solid var(--gray-mid);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    resize: none;
+    height: 80px;
+    transition: border-color 0.2s;
+}
+
+.typing-input:focus {
+    outline: none;
+    border-color: var(--white);
+}
+
+.typing-input::placeholder {
+    color: var(--gray-light);
+    letter-spacing: 0.3em;
+}
+
+.controls {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.footer {
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.footer-line {
+    height: 1px;
+    background: var(--gray-mid);
+    margin-bottom: 1.5rem;
+}
+
+.footer span {
+    font-size: 0.625rem;
+    letter-spacing: 0.5em;
+    color: var(--gray-light);
+}
+
+.alarm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.alarm-overlay.active {
+    display: flex;
+}
+
+.alarm-modal {
+    text-align: center;
+    position: relative;
+}
+
+.alarm-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    animation: ringExpand 1s ease-out infinite;
+}
+
+.alarm-ring-2 {
+    animation-delay: 0.33s;
+}
+
+.alarm-ring-3 {
+    animation-delay: 0.66s;
+}
+
+@keyframes ringExpand {
+    0% {
+        width: 100px;
+        height: 100px;
+        opacity: 1;
+    }
+    100% {
+        width: 400px;
+        height: 400px;
+        opacity: 0;
+    }
+}
+
+.alarm-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    letter-spacing: 0.3em;
+    display: block;
+    margin-bottom: 3rem;
+    animation: alarmFlash 0.5s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes alarmFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.btn-dismiss {
+    background: var(--white);
+    color: var(--black);
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-dismiss:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem 1rem;
+    }
+
+    .logo {
+        font-size: 2.5rem;
+    }
+
+    .clock-display {
+        font-size: 3.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .text-display {
+        font-size: 1rem;
+    }
+
+    .alarm-text {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .alarm-controls {
+        flex-direction: column;
+    }
+
+    .alarm-input {
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
