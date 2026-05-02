@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONO TYPE</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="scan-line"></div>
+    
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">CHRONO<span class="logo-accent">TYPE</span></h1>
+            <div class="header-line"></div>
+        </header>
+        <section class="clock-section">
+            <div class="clock-frame">
+                <div class="clock-inner">
+                    <time class="clock-display" id="clock">00:00:00</time>
+                    <div class="clock-date" id="date"></div>
+                </div>
+                <div class="clock-corners">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="alarm-panel">
+                <div class="alarm-header">
+                    <span class="alarm-icon">◉</span>
+                    <span>SET ALARM</span>
+                </div>
+                <div class="alarm-controls">
+                    <input type="time" id="alarmTime" class="alarm-input">
+                    <button id="setAlarm" class="btn btn-primary">ARM</button>
+                    <button id="clearAlarm" class="btn btn-secondary">CLEAR</button>
+                </div>
+                <div class="alarm-status" id="alarmStatus">NO ALARM SET</div>
+            </div>
+        </section>
+        <div class="divider">
+            <span class="divider-text">TYPING TEST</span>
+        </div>
+        <section class="typing-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="wpm">0</span>
+                    <span class="stat-label">WPM</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="accuracy">100</span>
+                    <span class="stat-label">ACC%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="timer">60</span>
+                    <span class="stat-label">SEC</span>
+                </div>
+                <div class="stat-card stat-card-highlight">
+                    <span class="stat-value" id="bestWpm">0</span>
+                    <span class="stat-label">BEST</span>
+                </div>
+            </div>
+            <div class="text-display-container">
+                <div class="text-display" id="textDisplay"></div>
+                <div class="text-cursor"></div>
+            </div>
+            <textarea >
+                id="typingInput" 
+                class="typing-input" 
+                placeholder="START TYPING..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+            </textarea>
+            <div class="controls">
+                <button id="restartBtn" class="btn btn-large">
+                    <span class="btn-icon">↻</span>
+                    RESTART
+                </button>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <span>PRECISION MATTERS</span>
+        </footer>
+    </main>
+    <div class="alarm-overlay" id="alarmOverlay">
+        <div class="alarm-modal">
+            <div class="alarm-ring"></div>
+            <div class="alarm-ring alarm-ring-2"></div>
+            <div class="alarm-ring alarm-ring-3"></div>
+            <span class="alarm-text">WAKE UP</span>
+            <button id="dismissAlarm" class="btn btn-dismiss">DISMISS</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
